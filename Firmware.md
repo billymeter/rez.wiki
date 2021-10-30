@@ -17,7 +17,7 @@ This is still a work in progress.
 The OP-Z in upgrade mode provides a USB serial console to the OP-Z. Observing this console during firmware upgrades helped determine some of the information in the table. With some manipulation of firmware files, the serial console can be used somewhat as a padding oracle, which was used to confirm CBC mode is being used by flipping one bit of the IV and observing the first block of the encrypted filename being decrypted to random junk, and the corresponding bit in block 2 being flipped in the plaintext.
 
 # Encryption Algorithm
-The encrypted blobs are most likely encrypted using AES, rather than DES or 3DES, due to the size of the IV used in CBC mode and the size of the blocks being 128-bits. The Blackfin+ chip only supports these three symmetric encryption algorithms. The key size used for AES is currently unknown.
+The encrypted blobs are encrypted using AES, rather than DES or 3DES, due to the size of the IV used in CBC mode and the size of the blocks being 128-bits. The Blackfin+ chip only supports these three symmetric encryption algorithms. The key size used for AES is 256 bytes.
 
 # Key Use
 Thus far, each firmware file provided by Teenage Engineering has been encrypted using the same key. This can be confirmed by altering a firmware file, and replacing the IV and the encrypted filename blob from another firmware file and observing the filename is decrypted successfully in the serial console.
